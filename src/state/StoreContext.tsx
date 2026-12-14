@@ -29,7 +29,9 @@ interface StoreValue {
   cartOpen: boolean
   setCartOpen: (open: boolean) => void
   productId: string | null
-  openProduct: (id: string | null) => void
+  /** Color con el que se abre la ficha (id), si se pidió uno. */
+  productColor: string | null
+  openProduct: (id: string | null, colorId?: string) => void
 
   toast: Toast | null
   notify: (message: string) => void
@@ -52,6 +54,11 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   const [orders, setOrders] = useState<Order[]>([])
   const [cartOpen, setCartOpen] = useState(false)
   const [productId, setProductId] = useState<string | null>(null)
+  const [productColor, setProductColor] = useState<string | null>(null)
+  const openProduct = useCallback((id: string | null, colorId?: string) => {
+    setProductColor(colorId ?? null)
+    setProductId(id)
+  }, [])
   const [toast, setToast] = useState<Toast | null>(null)
 
   useEffect(() => {
@@ -170,11 +177,12 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       cartOpen,
       setCartOpen,
       productId,
-      openProduct: setProductId,
+      productColor,
+      openProduct,
       toast,
       notify,
     }),
-    [cart, stockIssues, orders, cartOpen, productId, toast, addLine, setQuantity, setNote, removeLine, clearCart, placeOrder, removeOrder, clearOrders, notify],
+    [cart, stockIssues, orders, cartOpen, productId, productColor, openProduct, toast, addLine, setQuantity, setNote, removeLine, clearCart, placeOrder, removeOrder, clearOrders, notify],
   )
 
   return <StoreContext.Provider value={value}>{children}</StoreContext.Provider>

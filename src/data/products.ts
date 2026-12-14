@@ -337,6 +337,7 @@ export const products: Product[] = [
       { id: 'dorado', name: 'Dorado', swatch: '#C8A867', images: img('cuna-clasica-lazo/dorado', 2) },
       { id: 'mostaza', name: 'Mostaza', swatch: '#C9932A', images: img('cuna-clasica-lazo/mostaza') },
       { id: 'rojo', name: 'Rojo', swatch: '#B01E2A', images: img('cuna-clasica-lazo/rojo', 2) },
+      { id: 'crudo', name: 'Crudo', swatch: '#ECE4D3', images: img('cuna-clasica-lazo/crudo') },
     ],
     available: true,
     published: true,

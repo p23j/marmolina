@@ -9,6 +9,7 @@ import { Header } from './components/Header'
 import { Hero } from './components/Hero'
 import { AdminPage } from './components/admin/AdminPage'
 import { ProductModal } from './components/ProductModal'
+import { ProductCover } from './components/ProductCover'
 import { Closing, Craft, FloatingBag, Footer, Toast } from './components/Sections'
 
 export default function App() {
@@ -33,6 +34,8 @@ export default function App() {
       <Header route={route} />
       {route.startsWith('/admin') ? (
         <AdminPage route={route} />
+      ) : route.startsWith('/pieza/') ? (
+        <ProductCover key={route} route={route} />
       ) : (
         <main>
           <Hero />

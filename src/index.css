@@ -435,3 +435,10 @@
   -webkit-mask-composite: source-in;
   mask-composite: intersect;
 }
+
+/* Portada de pieza: los zapatos son el botón */
+.cover-shoes img { transition: transform 0.9s var(--ease-expo), filter 0.9s var(--ease-expo); }
+.cover-shoes:hover img,
+.cover-shoes:focus-visible img { transform: translateY(-10px) scale(1.015); }
+.cover-shoes:focus-visible { outline: none; }
+.cover-shoes:focus-visible span { text-decoration: underline; text-underline-offset: 6px; }

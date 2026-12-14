@@ -49,8 +49,8 @@ export function ProductModal() {
 }
 
 function Detail({ product, visible, onAdded, onPhoto }: { product: Product; visible: boolean; onAdded: () => void; onPhoto: (src: string) => void }) {
-  const { addLine, notify, cart } = useStore()
-  const [colorIdx, setColorIdx] = useState(0)
+  const { addLine, notify, cart, productColor } = useStore()
+  const [colorIdx, setColorIdx] = useState(() => Math.max(0, product.colors.findIndex((c) => c.id === productColor)))
   const [photo, setPhoto] = useState(0)
   const { catalog, categoryOf, collectionOf, ambienteOf } = useCatalog()
   // Unidades que aún se pueden pedir por talla: stock menos lo que ya está en la bolsa.
@@ -170,6 +170,9 @@ function Detail({ product, visible, onAdded, onPhoto }: { product: Product; visi
         <p className="mt-3 font-serif text-xl text-arena italic" style={st(2)}>{product.tagline}</p>
         <p className="mt-6 text-[1.15rem] tracking-[0.04em] text-ambar tabular-nums" style={st(3)}>{formatMoney(product.price)}</p>
         <p className="mt-6 max-w-[42ch] text-arena" style={st(4)}>{product.description}</p>
+        <a href={`#/pieza/${product.id}/${color.id}`} className="cta-quiet mt-4 self-start" style={st(4)}>
+          Ver portada de esta pieza <span aria-hidden>→</span>
+        </a>
 
         <div className="mt-10" style={st(5)}>
           <p className="label">
