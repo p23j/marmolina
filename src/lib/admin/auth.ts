@@ -37,7 +37,10 @@ export const lockedFor = () => Math.max(0, readLock().until - Date.now())
 export function tryUnlock(pin: string): { ok: true } | { ok: false; message: string } {
   const wait = lockedFor()
   if (wait) return { ok: false, message: `Demasiados intentos. Espera ${Math.ceil(wait / 1000)} s.` }
-  if (pin.trim() === adminPin()) {
+  // Se comparan solo los dígitos: así no fallan espacios, dígitos de otros teclados
+  // ni texto que un gestor de contraseñas haya rellenado sin que se vea.
+  const clean = (v: string) => (/^\d+$/.test(adminPin()) ? v.normalize('NFKC').replace(/\D/g, '') : v.trim())
+  if (clean(pin) === adminPin()) {
     sessionStorage.setItem(SESSION_KEY, '1')
     localStorage.removeItem(LOCK_KEY)
     return { ok: true }

@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from 'react'
+import { useState, type CSSProperties, type FormEvent } from 'react'
 import { tryUnlock, usingFallbackPin } from '../../lib/admin/auth'
 
 /** Puerta del taller: un solo campo de PIN sobre el paisaje, sin caja. */
@@ -27,12 +27,18 @@ export function AdminGate({ onUnlock }: { onUnlock: () => void }) {
         <label className="block">
           <span className="label text-lino!">PIN</span>
           <input
-            type="password"
+            // Campo de texto enmascarado (no "password") para que el navegador no
+            // rellene una contraseña guardada encima del PIN.
+            type="text"
+            name="taller-pin"
             inputMode="numeric"
-            autoComplete="off"
+            autoComplete="one-time-code"
+            autoCorrect="off"
+            spellCheck={false}
+            style={{ WebkitTextSecurity: 'disc' } as CSSProperties}
             value={pin}
             onChange={(e) => {
-              setPin(e.target.value)
+              setPin(e.target.value.normalize('NFKC').replace(/\D/g, ''))
               setError('')
             }}
             className="line-field mt-1 font-serif text-3xl tracking-[0.4em]"
