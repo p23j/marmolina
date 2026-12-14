@@ -150,7 +150,7 @@ export const products: Product[] = [
       'Gamuza suave en taupe con correa de tachas doradas y ribete de yute. Un clásico de playa con brillo discreto.',
     price: 175000,
     sizes: SIZES_STD,
-    colors: [{ id: 'taupe', name: 'Taupe', swatch: '#A2968A', images: img('balerina-perla', 2) }],
+    colors: [{ id: 'taupe', name: 'Taupe', swatch: '#A2968A', images: ['/images/catalog/balerina-perla/2.jpg', '/images/catalog/balerina-perla/1.jpg'] }],
     available: true,
     published: true,
     badge: 'Nuevo',
@@ -260,10 +260,10 @@ export const products: Product[] = [
     published: true,
   },
 
-  // ── Alpargatas ──────────────────────────────────────────────
+  // ── Espadriles ──────────────────────────────────────────────
   {
     id: 'alpargata-denim',
-    name: 'Alpargata Marea',
+    name: 'Espadril Marea',
     category: 'alpargatas',
     tagline: 'Denim y yute trenzado',
     description: 'Lona denim con cintas para anudar al tobillo y suela de yute trenzado a mano.',
@@ -276,7 +276,7 @@ export const products: Product[] = [
   },
   {
     id: 'alpargata-taupe',
-    name: 'Alpargata Duna',
+    name: 'Espadril Duna',
     category: 'alpargatas',
     tagline: 'Gamuza arena con cintas',
     description: 'Gamuza tono arena con cintas largas y yute natural.',
@@ -288,10 +288,10 @@ export const products: Product[] = [
   },
   {
     id: 'alpargata-cintas',
-    name: 'Alpargata Brisa',
+    name: 'Espadril Brisa',
     category: 'alpargatas',
     tagline: 'Cintas cruzadas al tobillo',
-    description: 'Alpargata plana de lona con cintas cruzadas.',
+    description: 'Espadril plano de lona con cintas cruzadas.',
     price: 145000,
     sizes: SIZES_STD,
     colors: [

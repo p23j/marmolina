@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import type { CategoryId } from '../data/products'
 import { useRevealAll } from '../hooks/ui'
 import { useAmbienteCatalog, useCatalog } from '../state/CatalogContext'
@@ -13,7 +13,27 @@ const normalize = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLo
 const tilts = [-4, 3, -2, 5, -5, 2, 4, -3]
 const offsets = ['0rem', '4.5rem', '1.5rem', '6rem', '2.5rem', '0rem', '5rem', '1rem']
 
+/** En móvil, la barra de filtros se esconde al bajar y vuelve al subir. */
+function useHideOnScrollDown() {
+  const [hidden, setHidden] = useState(false)
+  useEffect(() => {
+    let last = window.scrollY
+    const onScroll = () => {
+      const y = window.scrollY
+      const typing = document.activeElement instanceof HTMLInputElement || document.activeElement instanceof HTMLSelectElement
+      if (window.innerWidth >= 640 || typing) setHidden(false)
+      else if (y > last + 6 && y > 400) setHidden(true)
+      else if (y < last - 6) setHidden(false)
+      last = y
+    }
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
+  return hidden
+}
+
 export function Collection({ category: chosen, setCategory }: { category: CategoryId | 'todo'; setCategory: (c: CategoryId | 'todo') => void }) {
+  const barHidden = useHideOnScrollDown()
   const [query, setQuery] = useState('')
   const [sort, setSort] = useState<Sort>('destacados')
   const [coll, setColl] = useState<string>('todas')
@@ -63,7 +83,7 @@ export function Collection({ category: chosen, setCategory }: { category: Catego
         </div>
 
         {/* Categorías y búsqueda: texto flotante, sin barras */}
-        <div id="categorias" className="ink-halo sticky top-16 z-20 mt-12 scroll-mt-24 py-3 sm:top-24">
+        <div id="categorias" className={`ink-halo sticky top-16 z-20 mt-12 scroll-mt-24 py-3 transition-[transform,opacity] duration-500 ease-expo sm:top-24 ${barHidden ? 'max-sm:pointer-events-none max-sm:-translate-y-[130%] max-sm:opacity-0' : ''}`}>
           <div className="pointer-events-none absolute -inset-x-16 -inset-y-8 -z-10 bg-(--mist)/85 backdrop-blur-md sm:bg-(--mist)/55 [mask-image:radial-gradient(closest-side,black_35%,transparent)]" />
           <div className="flex flex-col gap-2 xl:flex-row xl:items-center xl:gap-10">
             <AmbienteSwitch className="pt-1 pb-1 xl:border-r xl:border-filete xl:pr-10" />

@@ -18,10 +18,10 @@ Se usan **33** en **22 modelos** del catálogo. Las originales siguen intactas e
 | 11 | `WhatsApp Image 2026-12-10 at 10.22.02 PM.jpeg` | Balerina Trenza | Marfil | `catalog/balerina-tejida/marfil/1.jpg` → `cutouts/balerina-tejida/marfil/1.webp` |
 | 12 | `WhatsApp Image 2026-12-10 at 10.22.08 PM.jpeg` | Balerina Trenza | Negro | `catalog/balerina-tejida/negro/1.jpg` → `cutouts/balerina-tejida/negro/1.webp` |
 | 13 | `WhatsApp Image 2026-12-10 at 10.22.10 PM.jpeg` | Mule Reflejo | Plata y oro | `catalog/mule-tejido-metalico/1.jpg` → `cutouts/mule-tejido-metalico/1.webp` |
-| 14 | `WhatsApp Image 2026-12-10 at 10.32.26 PM (1).jpeg` | Alpargata Marea | Denim | `catalog/alpargata-denim/1.jpg` → `cutouts/alpargata-denim/1.webp` |
-| 15 | `WhatsApp Image 2026-12-10 at 10.32.27 PM.jpeg` | Alpargata Duna | Taupe | `catalog/alpargata-taupe/1.jpg` → `cutouts/alpargata-taupe/1.webp` |
-| 16 | `WhatsApp Image 2026-12-10 at 10.32.26 PM (5).jpeg` | Alpargata Brisa | Petróleo | `catalog/alpargata-cintas/petroleo/1.jpg` → `cutouts/alpargata-cintas/petroleo/1.webp` |
-| 17 | `3dbf96ec-7bfe-4ed0-8f7b-6e07b94c139d.jpg` | Alpargata Brisa | Gris | `catalog/alpargata-cintas/gris/1.jpg` → `cutouts/alpargata-cintas/gris/1.webp` |
+| 14 | `WhatsApp Image 2026-12-10 at 10.32.26 PM (1).jpeg` | Espadril Marea | Denim | `catalog/alpargata-denim/1.jpg` → `cutouts/alpargata-denim/1.webp` |
+| 15 | `WhatsApp Image 2026-12-10 at 10.32.27 PM.jpeg` | Espadril Duna | Taupe | `catalog/alpargata-taupe/1.jpg` → `cutouts/alpargata-taupe/1.webp` |
+| 16 | `WhatsApp Image 2026-12-10 at 10.32.26 PM (5).jpeg` | Espadril Brisa | Petróleo | `catalog/alpargata-cintas/petroleo/1.jpg` → `cutouts/alpargata-cintas/petroleo/1.webp` |
+| 17 | `3dbf96ec-7bfe-4ed0-8f7b-6e07b94c139d.jpg` | Espadril Brisa | Gris | `catalog/alpargata-cintas/gris/1.jpg` → `cutouts/alpargata-cintas/gris/1.webp` |
 | 18 | `WhatsApp Image 2026-12-10 at 10.32.33 PM.jpeg` | Cuña Ocaso | Vino | `catalog/cuna-yute-cintas/vino/1.jpg` → `cutouts/cuna-yute-cintas/vino/1.webp` |
 | 19 | `WhatsApp Image 2026-12-10 at 10.36.43 PM.jpeg` | Cuña Ocaso | Lila | `catalog/cuna-yute-cintas/lila/1.jpg` → `cutouts/cuna-yute-cintas/lila/1.webp` |
 | 20 | `WhatsApp Image 2026-12-10 at 10.36.45 PM (1).jpeg` | Cuña Ocaso | Negro | `catalog/cuna-yute-cintas/negro/1.jpg` → `cutouts/cuna-yute-cintas/negro/1.webp` |
@@ -42,7 +42,7 @@ Se usan **33** en **22 modelos** del catálogo. Las originales siguen intactas e
 **No usada (1):** `WhatsApp Image 2026-12-10 at 10.32.32 PM.jpeg`, foto de ambiente con una modelo y caja de la marca "FRAGATTI". Está en `catalog/_revisar/lifestyle-fragatti/` por si la quieres usar.
 
 **Notas**
-- Las fotos de Alpargata Brisa (petróleo y gris) y Cuña Rubor traían marca de agua "Tutto"; el recorte sin fondo la elimina, pero conviene reemplazarlas por fotos propias.
+- Las fotos de Espadril Brisa (petróleo y gris) y Cuña Rubor traían marca de agua "Tutto"; el recorte sin fondo la elimina, pero conviene reemplazarlas por fotos propias.
 - El resto de imágenes de la carpeta (documentos, apuntes, clases, etc.) no son de producto y no se copiaron.
 
 ## Fotos del 14 de diciembre de 2026 (25)
