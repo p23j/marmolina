@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Marmolina · Arte a tu estilo</title>
+    <meta name="description" content="Vestidos de baño, accesorios de playa, zapatos y espadriles artesanales. Catálogo y pedidos en línea." />
+    <meta name="theme-color" content="#1A120D" />
+    <script>
+      /* Aplica el ambiente guardado antes del primer pintado (evita un destello del otro ambiente). */
+      try { document.documentElement.dataset.ambiente = localStorage.getItem('marmolina.ambiente.v1') === 'playa' ? 'playa' : 'atardecer' } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
