@@ -7,7 +7,7 @@
  * Cuando haya backend, valida el PIN/clave en el servidor y guarda allí el
  * catálogo: solo hay que cambiar este archivo y lib/catalog/repository.ts.
  */
-const FALLBACK_PIN = '2580'
+const FALLBACK_PIN = '2709'
 const SESSION_KEY = 'marmolina.admin.session.v1'
 const LOCK_KEY = 'marmolina.admin.lock.v1'
 const MAX_TRIES = 5
