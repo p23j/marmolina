@@ -1,4 +1,4 @@
-import { useEffect, type CSSProperties } from 'react'
+import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import { formatMoney } from '../lib/format'
 import { usePhotoTone } from '../lib/photoTone'
 import { canOrder } from '../lib/catalog/stock'
@@ -22,8 +22,17 @@ function shoeAccent(swatch: string, lightPage: boolean) {
  * Toda la página toma el color del fondo de la foto; el acento sale del color
  * del zapato; el texto va pegado a la imagen y los zapatos son el botón.
  */
-export function ProductCover({ route }: { route: string }) {
+export function ProductCover({ route, home }: { route: string; home?: boolean }) {
   const [, , productId, colorId] = route.split('/')
+  const ref = useRef<HTMLElement>(null)
+  // En el inicio, la paleta solo manda mientras la portada está a la vista; más abajo vuelve la playa.
+  const [inView, setInView] = useState(true)
+  useEffect(() => {
+    if (!home || !ref.current) return
+    const io = new IntersectionObserver(([e]) => setInView(e.intersectionRatio > 0.35), { threshold: [0, 0.35, 0.6, 1] })
+    io.observe(ref.current)
+    return () => io.disconnect()
+  }, [home])
   const { catalog, categoryOf } = useCatalog()
   const { openProduct } = useStore()
   const product = catalog.find((p) => p.id === productId)
@@ -36,7 +45,7 @@ export function ProductCover({ route }: { route: string }) {
 
   // La paleta se aplica a toda la página (también al menú y a la ficha) mientras se ve la portada.
   useEffect(() => {
-    if (!tone) return
+    if (!tone || !inView) return
     const root = document.documentElement
     const vars = { ...tone.vars, ...(accent ? { ['--color-ambar' as string]: accent, ['--color-bahia' as string]: accent } : {}) } as Record<string, string>
     const keys = Object.keys(vars).filter((k) => k.startsWith('--'))
@@ -46,7 +55,7 @@ export function ProductCover({ route }: { route: string }) {
       keys.forEach((k) => root.style.removeProperty(k))
       root.style.removeProperty('--halo')
     }
-  }, [tone, accent])
+  }, [tone, accent, inView])
 
   if (!product || !color) {
     return (
@@ -57,16 +66,24 @@ export function ProductCover({ route }: { route: string }) {
     )
   }
 
+  const Wrap = (home ? 'div' : 'main') as 'main'
   const open = () => openProduct(product.id, color.id)
   const category = categoryOf(product.category)
   const orderable = canOrder(product)
   const ink: CSSProperties = { color: 'var(--color-hueso)' }
 
   return (
-    <main className="relative min-h-[100svh]" style={ink}>
-      {/* El fondo de la foto se extiende a toda la página */}
-      <div className="fixed inset-0 transition-colors duration-1000" style={{ background: tone?.bg ?? color?.swatch ?? 'var(--color-carbon)' }} aria-hidden />
-      <div className="pointer-events-none fixed inset-0 bg-[radial-gradient(70%_60%_at_62%_50%,rgb(255_255_255/0.22),transparent_70%)]" aria-hidden />
+    <Wrap ref={ref} className={`relative min-h-[100svh] ${home ? 'pb-24' : ''}`} style={ink}>
+      {/* El fondo de la foto se extiende a toda la página (en el inicio, a toda la portada, y se funde con la playa al bajar) */}
+      <div
+        className={`${home ? 'absolute' : 'fixed'} inset-0 transition-colors duration-1000`}
+        style={{
+          background: tone?.bg ?? color?.swatch ?? 'var(--color-carbon)',
+          ...(home ? { maskImage: 'linear-gradient(to bottom, black 88%, transparent)', WebkitMaskImage: 'linear-gradient(to bottom, black 88%, transparent)' } : {}),
+        }}
+        aria-hidden
+      />
+      <div className={`pointer-events-none ${home ? 'absolute' : 'fixed'} inset-0 bg-[radial-gradient(70%_60%_at_62%_50%,rgb(255_255_255/0.22),transparent_70%)]`} aria-hidden />
 
       <section
         className="relative mx-auto grid min-h-[100svh] max-w-[1240px] grid-cols-1 items-center px-5 pt-24 pb-14 sm:px-10 lg:grid-cols-12 lg:pt-20 lg:pb-10"
@@ -130,11 +147,11 @@ export function ProductCover({ route }: { route: string }) {
               </span>
             )}
           </div>
-          <a href="#/" className="mt-10 inline-block font-sans text-[0.7rem] font-semibold tracking-[0.18em] uppercase opacity-70 hover:opacity-100">
-            ← Toda la colección
+          <a href={home ? '#coleccion' : '#/'} className="mt-10 inline-block font-sans text-[0.7rem] font-semibold tracking-[0.18em] uppercase opacity-70 hover:opacity-100">
+            {home ? 'Ver toda la colección ↓' : '← Toda la colección'}
           </a>
         </div>
       </section>
-    </main>
+    </Wrap>
   )
 }

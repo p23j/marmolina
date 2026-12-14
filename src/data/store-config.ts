@@ -17,4 +17,9 @@ export const storeConfig = {
    * recibirá cada pedido en JSON por POST. Vacío = solo se guarda localmente.
    */
   orderWebhookUrl: '',
+  /**
+   * Portada del inicio: una pieza a pantalla completa (ver #/pieza/<producto>/<color>).
+   * Déjalo en null para volver a la portada de playa de siempre.
+   */
+  homeCover: { product: 'cuna-clasica-lazo', color: 'crudo' } as { product: string; color: string } | null,
 }

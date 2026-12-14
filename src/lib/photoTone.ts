@@ -68,6 +68,7 @@ function toneFrom(rgb: RGB): PhotoTone {
     bg,
     vars: {
       ['--photo-bg' as string]: bg,
+      ['--mist' as string]: bg,
       ['--panel-a' as string]: bg,
       ['--panel-b' as string]: bg,
       color: ink.hueso,

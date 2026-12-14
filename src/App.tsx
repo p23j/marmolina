@@ -10,6 +10,7 @@ import { Hero } from './components/Hero'
 import { AdminPage } from './components/admin/AdminPage'
 import { ProductModal } from './components/ProductModal'
 import { ProductCover } from './components/ProductCover'
+import { storeConfig } from './data/store-config'
 import { Closing, Craft, FloatingBag, Footer, Toast } from './components/Sections'
 
 export default function App() {
@@ -38,7 +39,11 @@ export default function App() {
         <ProductCover key={route} route={route} />
       ) : (
         <main>
-          <Hero />
+          {storeConfig.homeCover ? (
+            <ProductCover home route={`/pieza/${storeConfig.homeCover.product}/${storeConfig.homeCover.color}`} />
+          ) : (
+            <Hero />
+          )}
           <Collection category={category} setCategory={setCategory} />
           <Craft />
           <Closing />
