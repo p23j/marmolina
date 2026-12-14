@@ -25,7 +25,7 @@ Los colores de cada ambiente están en `src/index.css` (bloques `:root[data-ambi
 
 ## Administrador (taller)
 
-- Ruta: `#/admin` (enlace discreto "Taller" en el pie de página). PIN: `VITE_ADMIN_PIN` en `.env.local` (por defecto `2580`).
+- Ruta: `#/admin` (enlace discreto "Taller" en el pie de página). PIN: `VITE_ADMIN_PIN` en `.env.local` (por defecto `2709`).
 - **Productos y stock** (`#/admin`): precios en la misma lista, publicar/ocultar, pausar venta, crear/editar productos (categoría, colección, ambiente, tallas, variantes, fotos reales), stock por talla con − / + / número exacto y "Sumar fabricación".
 - **Pedidos** (`#/admin/pedidos`): pedidos entrantes y descarga del Excel recopilatorio o de un pedido. Borrar un pedido devuelve sus unidades al stock.
 - **Portada y categorías** (`#/admin/portada`): producto de portada por ambiente; crear, renombrar, reordenar y eliminar categorías y colecciones; asignar piezas a una colección.
