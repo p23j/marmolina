@@ -422,3 +422,16 @@
 }
 .shoe-btn:hover .soft-photo,
 .shoe-btn:focus-visible .soft-photo { transform: translateY(-8px) scale(1.02); }
+
+/* Ficha de producto: la página toma el color del fondo de la foto (lib/photoTone.ts). */
+.photo-panel {
+  background-image: radial-gradient(120% 60% at 100% 0%, var(--panel-light), transparent 60%);
+  box-shadow: -40px 0 80px -20px rgb(0 0 0 / 0.35);
+}
+/* La foto completa se disuelve en ese color por sus cuatro bordes, sin marco. */
+.soft-photo.photo-melt {
+  -webkit-mask-image: linear-gradient(to right, transparent, black 14%, black 86%, transparent), linear-gradient(to bottom, transparent, black 14%, black 86%, transparent);
+  mask-image: linear-gradient(to right, transparent, black 14%, black 86%, transparent), linear-gradient(to bottom, transparent, black 14%, black 86%, transparent);
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
+}

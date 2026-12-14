@@ -4,7 +4,8 @@ import { useDialogFocus, usePresence, useScrollLock } from '../hooks/ui'
 import { formatMoney } from '../lib/format'
 import { useStore } from '../state/StoreContext'
 import { useCatalog } from '../state/CatalogContext'
-import { ProductImage } from './ProductImage'
+import { ProductImage, useResolvedSrc } from './ProductImage'
+import { usePhotoTone } from '../lib/photoTone'
 import { canOrder, LOW_STOCK, stockOf, tracksStock } from '../lib/catalog/stock'
 
 /** Lámina de detalle: pantalla completa, galería a la izquierda, selección a la derecha. */
@@ -19,6 +20,9 @@ export function ProductModal() {
   const close = () => openProduct(null)
   const ref = useDialogFocus(!!product, close)
   const shown = product ?? last
+  // La ficha toma el color del fondo de la foto que se está viendo.
+  const [photoSrc, setPhotoSrc] = useState<string>('')
+  const tone = usePhotoTone(useResolvedSrc(photoSrc) ?? undefined)
   if (!mounted || !shown) return null
 
   return (
@@ -30,20 +34,21 @@ export function ProductModal() {
         role="dialog"
         aria-modal="true"
         aria-labelledby="pm-title"
-        className={`absolute inset-x-0 top-6 bottom-0 sand-panel flex flex-col overflow-hidden outline-none transition-transform duration-700 ease-expo lg:inset-y-0 lg:top-0 lg:left-auto lg:w-[min(1180px,94vw)] ${
+        style={tone ? { ...tone.vars, backgroundColor: tone.bg, transition: 'transform 0.7s var(--ease-expo), background-color 0.9s ease' } : undefined}
+        className={`absolute inset-x-0 top-6 bottom-0 ${tone ? 'photo-panel' : 'sand-panel'} flex flex-col overflow-hidden outline-none transition-transform duration-700 ease-expo lg:inset-y-0 lg:top-0 lg:left-auto lg:w-[min(1180px,94vw)] ${
           visible ? 'translate-y-0 lg:translate-x-0' : 'translate-y-full lg:translate-x-full lg:translate-y-0'
         }`}
       >
         <button onClick={close} className="cta-quiet ink-halo absolute top-4 right-5 z-20 px-3 text-hueso! sm:top-6 sm:right-8" aria-label="Cerrar">
           Cerrar <span aria-hidden>✕</span>
         </button>
-        <Detail key={shown.id} product={shown} visible={visible} onAdded={close} />
+        <Detail key={shown.id} product={shown} visible={visible} onAdded={close} onPhoto={setPhotoSrc} />
       </div>
     </div>
   )
 }
 
-function Detail({ product, visible, onAdded }: { product: Product; visible: boolean; onAdded: () => void }) {
+function Detail({ product, visible, onAdded, onPhoto }: { product: Product; visible: boolean; onAdded: () => void; onPhoto: (src: string) => void }) {
   const { addLine, notify, cart } = useStore()
   const [colorIdx, setColorIdx] = useState(0)
   const [photo, setPhoto] = useState(0)
@@ -67,6 +72,8 @@ function Detail({ product, visible, onAdded }: { product: Product; visible: bool
   const pieceNumber = String(catalog.findIndex((p) => p.id === product.id) + 1).padStart(2, '0')
 
   useEffect(() => setPhoto(0), [colorIdx])
+  const current = images[photo] ?? images[0] ?? ''
+  useEffect(() => onPhoto(current), [current, onPhoto])
 
   const add = () => {
     if (added) return
@@ -108,11 +115,10 @@ function Detail({ product, visible, onAdded }: { product: Product; visible: bool
 
   return (
     <div className="grid min-h-0 flex-1 overflow-y-auto lg:grid-cols-12 lg:overflow-hidden">
-      {/* Galería: el par recortado sobre la arena, ángulos como miniaturas flotantes */}
+      {/* Galería: la foto completa, con su fondo, disuelta en el color de la ficha */}
       <div className="relative flex flex-col justify-center lg:col-span-6 xl:col-span-7 lg:h-full lg:overflow-y-auto">
-        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(60%_50%_at_50%_55%,var(--glow),transparent)]" />
-        <div className="relative px-6 pt-12 pb-2 sm:px-12 lg:px-16 lg:py-20">
-          <div className="relative grid min-h-[36vh] place-items-center lg:min-h-[min(56vh,560px)]">
+        <div className="relative px-4 pt-12 pb-2 sm:px-10 lg:px-10 lg:py-14">
+          <div className="relative grid min-h-[44vh] place-items-center lg:min-h-[min(74vh,760px)]">
             {images.map((src, i) => (
               <span
                 key={src}
@@ -123,9 +129,10 @@ function Detail({ product, visible, onAdded }: { product: Product; visible: bool
               >
                 <ProductImage
                   src={src}
+                  full
                   eager={i === photo}
                   alt={i === photo ? `${product.name} ${color.name}, foto ${i + 1} de ${images.length}` : ''}
-                  className="max-h-[36vh] w-auto max-w-full object-contain lg:max-h-[min(56vh,560px)]"
+                  className="photo-melt max-h-[44vh] w-auto max-w-full object-contain lg:max-h-[min(74vh,760px)]"
                 />
               </span>
             ))}
@@ -144,7 +151,7 @@ function Detail({ product, visible, onAdded }: { product: Product; visible: bool
                     aria-label={`Ver ángulo ${i + 1}`}
                     aria-current={i === photo}
                   >
-                    <ProductImage src={src} alt="" className="mx-auto h-14 w-full object-contain" />
+                    <ProductImage src={src} full alt="" className="photo-melt mx-auto h-14 w-full object-contain" />
                     <span className={`mx-auto mt-1 block h-px bg-ambar transition-[width] duration-500 ${i === photo ? 'w-full' : 'w-0'}`} />
                   </button>
                 ))}

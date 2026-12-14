@@ -44,3 +44,40 @@ Se usan **33** en **22 modelos** del catálogo. Las originales siguen intactas e
 **Notas**
 - Las fotos de Alpargata Brisa (petróleo y gris) y Cuña Rubor traían marca de agua "Tutto"; el recorte sin fondo la elimina, pero conviene reemplazarlas por fotos propias.
 - El resto de imágenes de la carpeta (documentos, apuntes, clases, etc.) no son de producto y no se copiaron.
+
+## Fotos del 14 de diciembre de 2026 (25)
+
+En la ficha de cada producto se ven **todas las fotos completas, con su fondo**: la página toma el color del borde de la foto (`src/lib/photoTone.ts`). Los recortes sin fondo de abajo se usan en el inicio (botones) y en la bolsa.
+
+**Variedades de modelos que ya existían (15)**
+
+| Foto original | Modelo | Color | Copia |
+|---|---|---|---|
+| `1.19.11 PM (1)` | Balerina Perla | Taupe | `balerina-perla/2.jpg` |
+| `1.19.11 PM (3)` | Balerina Siena | Terracota | `balerina-terracota-tachas/2.jpg` |
+| `1.19.11 PM (4)` | Balerina Vino Tachas | Vino | `balerina-vino-tachas/2.jpg` |
+| `1.19.11 PM (5)` | Balerina Trenza | Negro | `balerina-tejida/negro/2.jpg` |
+| `1.19.11 PM (6)` | Balerina Terciopelo | Azul | `balerina-terciopelo-azul/2.jpg` |
+| `1.19.11 PM` | Mercedita Marina | Azul noche | `merceditas-doble-hebilla/3.jpg` |
+| `1.21.35 PM` | Cuña Safari | Animal print | `cuna-animal-print/2.jpg` |
+| `1.26.27 PM (4)` | Cuña Espuma | Perla | `cuna-elastica-perla/2.jpg` |
+| `1.26.26 PM` | Sandalia Raíz | **Azul (color nuevo)** | `sandalia-dos-hebillas/azul/1.jpg` |
+| `1.29.12 PM (3)` | Sandalia Raíz | **Taupe (color nuevo)** | `sandalia-dos-hebillas/taupe/1.jpg` |
+| `1.29.11 PM (1)`, `(2)` | Cuña Horizonte | **Dorado (color nuevo)** | `cuna-clasica-lazo/dorado/1-2.jpg` |
+| `1.29.12 PM (4)` | Cuña Horizonte | **Mostaza (color nuevo)** | `cuna-clasica-lazo/mostaza/1.jpg` |
+| `1.29.12 PM (5)` | Cuña Horizonte | Negro | `cuna-clasica-lazo/negro/2.jpg` |
+| `1.29.58 PM (1)`, `1.29.58 PM` | Cuña Horizonte | **Rojo (color nuevo)** | `cuna-clasica-lazo/rojo/1-2.jpg` |
+
+**Modelos nuevos (7), con recorte sin fondo como botón en el inicio**
+
+| Foto original | Modelo | Categoría | Copia |
+|---|---|---|---|
+| `1.19.11 PM (2)` | Balerina Ciruela | Balerinas | `balerina-ciruela/1.jpg` |
+| `1.26.27 PM` | Balerina Luna (plata) | Balerinas | `balerina-plata/1.jpg` |
+| `1.26.27 PM (1)` | Tacón Bruma | Tacones (nueva) | `tacon-bruma/1.jpg` |
+| `1.26.27 PM (3)` | Slingback Jade | Tacones (nueva) | `slingback-jade/1.jpg` |
+| `1.26.27 PM (2)` | Sandalia Noche Dorada | Sandalias | `sandalia-plataforma-oro/1.jpg` |
+| `1.29.12 PM (1)`, `1.29.12 PM` / `(2)` | Sandalia Lino | Sandalias | `sandalia-lino/arena/1-2.jpg`, `sandalia-lino/rosa-metalico/1.jpg` |
+| `1.29.11 PM` | Cuña Violeta | Cuñas | `cuna-violeta/1.jpg` |
+
+Nombres, descripciones y precios de los modelos nuevos son provisionales: cámbialos en el taller o en `src/data/products.ts`.

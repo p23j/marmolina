@@ -84,7 +84,10 @@ function merge(stored: Stored | null): CatalogSnapshot {
   const missing = baseProducts.filter((p) => !have.has(p.id) && !deleted.has(p.id))
   return {
     products: [...stored.products, ...structuredClone(missing)],
-    categories: stored.categories?.length ? stored.categories : structuredClone(baseCategories),
+    // Categorías nuevas de products.ts (p. ej. Tacones) se suman a las editadas en el panel.
+    categories: stored.categories?.length
+      ? [...stored.categories, ...structuredClone(baseCategories.filter((c) => !stored.categories!.some((s) => s.id === c.id)))]
+      : structuredClone(baseCategories),
     collections: stored.collections ?? structuredClone(baseCollections),
     featured: stored.featured ?? { ...baseFeatured },
     edited: true,
