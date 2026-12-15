@@ -21,5 +21,11 @@ export const storeConfig = {
    * Portada del inicio: una pieza a pantalla completa (ver #/pieza/<producto>/<color>).
    * Déjalo en null para volver a la portada de playa de siempre.
    */
+  /**
+   * Catálogo compartido en Supabase: lo que se cambia en el taller lo ven todos.
+   * La clave es la pública ("publishable"); las escrituras pasan por la función "taller", que exige el PIN.
+   */
+  supabaseUrl: (import.meta.env.VITE_SUPABASE_URL as string | undefined) ?? 'https://sxeczrlriskxlhvdeafc.supabase.co',
+  supabaseKey: (import.meta.env.VITE_SUPABASE_KEY as string | undefined) ?? 'sb_publishable_6AyhkVH0Iw9pMI_LxLaDkA_xW7MjlhH',
   homeCover: { product: 'cuna-clasica-lazo', color: 'crudo' } as { product: string; color: string } | null,
 }

@@ -42,11 +42,13 @@ export interface CatalogRepository {
   reset(): Promise<CatalogSnapshot>
   exportBackup(): Promise<Blob>
   importBackup(file: File): Promise<CatalogSnapshot>
+  /** Mover existencias (pedido confirmado, reposición). Si no existe, se guarda el catálogo completo. */
+  moveStock?(moves: { productId: string; size: string; quantity: number }[]): Promise<CatalogSnapshot | null>
 }
 
-const KEY = 'marmolina.catalog.v1'
+export const KEY = 'marmolina.catalog.v1'
 
-interface Stored {
+export interface Stored {
   version: 1 | 2
   products: Product[]
   /** Productos del catálogo base que el administrador eliminó. */
@@ -59,7 +61,7 @@ interface Stored {
 
 const baseIds = new Set(baseProducts.map((p) => p.id))
 
-function read(): Stored | null {
+export function read(): Stored | null {
   try {
     const raw = localStorage.getItem(KEY)
     return raw ? (JSON.parse(raw) as Stored) : null
@@ -77,7 +79,7 @@ const factory = (): CatalogSnapshot => ({
 })
 
 /** Une lo guardado con el catálogo base: si en products.ts se añade un modelo nuevo, aparece aunque haya ediciones. */
-function merge(stored: Stored | null): CatalogSnapshot {
+export function merge(stored: Stored | null): CatalogSnapshot {
   if (!stored) return factory()
   const have = new Set(stored.products.map((p) => p.id))
   const deleted = new Set(stored.deletedBaseIds)
@@ -95,11 +97,15 @@ function merge(stored: Stored | null): CatalogSnapshot {
   }
 }
 
-function write(data: CatalogData): CatalogSnapshot {
-  const prev = read()
+/** Lo que se guarda: el catálogo editado + los modelos base que el administrador borró. */
+export function toStored(data: CatalogData, prev: Stored | null): Stored {
   const ids = new Set(data.products.map((p) => p.id))
   const deletedBaseIds = [...new Set([...(prev?.deletedBaseIds ?? []), ...[...baseIds].filter((id) => !ids.has(id))])].filter((id) => !ids.has(id))
-  const stored: Stored = { version: 2, ...data, deletedBaseIds, updatedAt: new Date().toISOString() }
+  return { version: 2, ...data, deletedBaseIds, updatedAt: new Date().toISOString() }
+}
+
+function write(data: CatalogData): CatalogSnapshot {
+  const stored = toStored(data, read())
   try {
     localStorage.setItem(KEY, JSON.stringify(stored))
   } catch {
@@ -155,4 +161,4 @@ export const localCatalogRepository: CatalogRepository = {
   },
 }
 
-export const catalogRepository: CatalogRepository = localCatalogRepository
+// El catálogo compartido (Supabase) está en ./cloud.ts, que envuelve a este.

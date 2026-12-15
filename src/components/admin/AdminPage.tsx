@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import type { Ambiente, Product } from '../../data/products'
 import { isUnlocked, lock } from '../../lib/admin/auth'
 import { deletePhoto, isUploadedPhoto, listPhotos } from '../../lib/catalog/photos'
-import { catalogRepository } from '../../lib/catalog/repository'
+import { catalogRepository } from '../../lib/catalog/cloud'
 import { LOW_STOCK, totalStock } from '../../lib/catalog/stock'
 import { formatDateTime, formatMoney } from '../../lib/format'
 import { useCatalog } from '../../state/CatalogContext'
@@ -100,6 +100,17 @@ function Shell({ route, onLock }: { route: string; onLock: () => void }) {
 function ProductsTab() {
   const { products, categories, categoryOf, ambienteOf, upsertProduct, patchProduct, removeProduct, resetCatalog, replaceFromBackup, edited, updatedAt, ready } = useCatalog()
   const { notify } = useStore()
+  // Cualquier guardado que falle en el taller (sin red, PIN rechazado) se avisa en pantalla.
+  useEffect(() => {
+    const onFail = (e: PromiseRejectionEvent) => {
+      if (e.reason instanceof Error) {
+        notify(e.reason.message)
+        e.preventDefault()
+      }
+    }
+    window.addEventListener('unhandledrejection', onFail)
+    return () => window.removeEventListener('unhandledrejection', onFail)
+  }, [notify])
   const [editing, setEditing] = useState<Product | null>(null)
   const [query, setQuery] = useState('')
   const [amb, setAmb] = useState<Ambiente | 'todos' | 'bajo'>('todos')
@@ -217,7 +228,7 @@ function ProductsTab() {
 
       <ul className="mt-6 border-t border-filete-fuerte">
         {list.map((p) => (
-          <Row key={p.id} p={p} onEdit={() => setEditing(p)} onRemove={() => remove(p)} onPatch={(patch, msg) => patchProduct(p.id, patch).then(() => notify(msg))} />
+          <Row key={p.id} p={p} onEdit={() => setEditing(p)} onRemove={() => remove(p)} onPatch={(patch, msg) => patchProduct(p.id, patch).then(() => notify(msg), (err: Error) => notify(err.message))} />
         ))}
         {!list.length && <li className="py-16 text-center text-arena">No hay productos con ese filtro.</li>}
       </ul>

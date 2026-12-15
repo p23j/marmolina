@@ -10,6 +10,9 @@
 const FALLBACK_PIN = '2709'
 const SESSION_KEY = 'marmolina.admin.session.v1'
 const LOCK_KEY = 'marmolina.admin.lock.v1'
+const PIN_KEY = 'marmolina.admin.pin.v1'
+/** PIN con el que se entró al taller (para que el servidor autorice los cambios). */
+export const sessionPin = () => sessionStorage.getItem(PIN_KEY)
 const MAX_TRIES = 5
 const LOCK_MS = 60_000
 
@@ -20,6 +23,7 @@ export const isUnlocked = () => sessionStorage.getItem(SESSION_KEY) === '1'
 
 export function lock() {
   sessionStorage.removeItem(SESSION_KEY)
+  sessionStorage.removeItem(PIN_KEY)
 }
 
 interface LockState { tries: number; until: number }
@@ -42,6 +46,8 @@ export function tryUnlock(pin: string): { ok: true } | { ok: false; message: str
   const clean = (v: string) => (/^\d+$/.test(adminPin()) ? v.normalize('NFKC').replace(/\D/g, '') : v.trim())
   if (clean(pin) === adminPin()) {
     sessionStorage.setItem(SESSION_KEY, '1')
+    // El servidor vuelve a comprobar el PIN en cada guardado.
+    sessionStorage.setItem(PIN_KEY, clean(pin))
     localStorage.removeItem(LOCK_KEY)
     return { ok: true }
   }

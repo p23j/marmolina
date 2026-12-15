@@ -12,7 +12,9 @@ import {
   type Product,
 } from '../data/products'
 import { applyStockDelta } from '../lib/catalog/stock'
-import { catalogRepository, type CatalogData, type CatalogSnapshot } from '../lib/catalog/repository'
+import { type CatalogData, type CatalogSnapshot } from '../lib/catalog/repository'
+import { catalogRepository } from '../lib/catalog/cloud'
+import { sessionPin } from '../lib/admin/auth'
 
 const AMBIENTE_KEY = 'marmolina.ambiente.v1'
 
@@ -107,10 +109,18 @@ export function CatalogProvider({ children }: { children: ReactNode }) {
 
   const persist = useCallback(
     async (update: (prev: CatalogData) => CatalogData) => {
-      const next = update(latest.current)
+      const prev = latest.current
+      const next = update(prev)
       latest.current = next
       setData(next)
-      apply(await catalogRepository.save(next))
+      try {
+        apply(await catalogRepository.save(next))
+      } catch (err) {
+        // No se guardó: se deshace en pantalla para no mostrar un cambio que nadie más ve.
+        latest.current = prev
+        setData(prev)
+        throw err
+      }
     },
     [apply],
   )
@@ -136,8 +146,14 @@ export function CatalogProvider({ children }: { children: ReactNode }) {
   )
 
   const moveStock = useCallback(
-    (moves: StockMove[]) =>
-      setProducts((prev) =>
+    async (moves: StockMove[]) => {
+      if (catalogRepository.moveStock) {
+        const snap = await catalogRepository.moveStock(moves)
+        if (snap) return apply(snap)
+        // Sin catálogo en la nube aún: no hay existencias que descontar (solo el taller crea esa copia).
+        if (!sessionPin()) return
+      }
+      return setProducts((prev) =>
         prev.map((p) => {
           const mine = moves.filter((m) => m.productId === p.id)
           if (!mine.length || !p.stock) return p
@@ -145,8 +161,9 @@ export function CatalogProvider({ children }: { children: ReactNode }) {
           for (const m of mine) deltas[m.size] = (deltas[m.size] ?? 0) + m.quantity
           return applyStockDelta(p, deltas)
         }),
-      ),
-    [setProducts],
+      )
+    },
+    [apply, setProducts],
   )
 
   const saveCategories = useCallback((categories: Category[]) => persist((d) => ({ ...d, categories })), [persist])
