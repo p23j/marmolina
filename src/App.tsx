@@ -10,6 +10,7 @@ import { Hero } from './components/Hero'
 import { AdminPage } from './components/admin/AdminPage'
 import { ProductModal } from './components/ProductModal'
 import { ProductCover } from './components/ProductCover'
+import { HomeCover } from './components/HomeCover'
 import { storeConfig } from './data/store-config'
 import { Closing, Craft, FloatingBag, Footer, Toast } from './components/Sections'
 
@@ -40,7 +41,7 @@ export default function App() {
       ) : (
         <main>
           {storeConfig.homeCover ? (
-            <ProductCover home route={`/pieza/${storeConfig.homeCover.product}/${storeConfig.homeCover.color}`} />
+            <HomeCover productId={storeConfig.homeCover.product} colorId={storeConfig.homeCover.color} shoe="/images/escena/cuna-crudo-pedestal.webp" />
           ) : (
             <Hero />
           )}
