@@ -40,7 +40,7 @@ async function fetchRemote(): Promise<Stored | null> {
   return rows[0]?.data ?? null
 }
 
-async function call<T>(action: string, payload: Record<string, unknown> = {}): Promise<T> {
+export async function call<T>(action: string, payload: Record<string, unknown> = {}): Promise<T> {
   let r: Response
   try {
     r = await fetch(`${URL_}/functions/v1/taller`, { method: 'POST', headers, body: JSON.stringify({ action, pin: sessionPin(), ...payload }) })

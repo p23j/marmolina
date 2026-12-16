@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { useDialogFocus, usePresence, useScrollLock } from '../hooks/ui'
 import { exportOrdersXlsx, exportOrderXlsx } from '../lib/excel/exportOrders'
 import { formatDate, formatMoney, formatShortDate, formatTime } from '../lib/format'
@@ -10,7 +10,11 @@ import { ExcelButton, OrderSummary } from './OrderParts'
 const normalize = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase()
 
 export function OrdersPage() {
-  const { orders, removeOrder, clearOrders, notify } = useStore()
+  const { orders, removeOrder, clearOrders, notify, refreshOrders } = useStore()
+  // Al abrir Pedidos se traen los de todos los clientes (nube).
+  useEffect(() => {
+    refreshOrders().catch((e: Error) => notify(e.message))
+  }, [refreshOrders, notify])
   const [query, setQuery] = useState('')
   const [openId, setOpenId] = useState<string | null>(null)
   const [confirm, setConfirm] = useState<{ title: string; body: string; action: () => Promise<void> } | null>(null)

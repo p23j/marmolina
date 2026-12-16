@@ -1,5 +1,5 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react'
-import { orderRepository } from '../lib/orders/repository'
+import { orderRepository } from '../lib/orders/cloud'
 import type { CartLine, Customer, Order } from '../lib/orders/types'
 import { stockOf } from '../lib/catalog/stock'
 import { useCatalog } from './CatalogContext'
@@ -22,6 +22,7 @@ interface StoreValue {
   stockIssues: { key: string; name: string; size: string; available: number }[]
 
   orders: Order[]
+  refreshOrders: () => Promise<void>
   placeOrder: (customer: Customer) => Promise<Order>
   removeOrder: (id: string) => Promise<void>
   clearOrders: () => Promise<void>
@@ -81,9 +82,11 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     })
   }, [products])
 
+  /** Vuelve a pedir la lista (en el taller trae todos los pedidos de la nube). */
+  const refreshOrders = useCallback(() => orderRepository.list().then(setOrders), [])
   useEffect(() => {
-    orderRepository.list().then(setOrders)
-  }, [])
+    refreshOrders().catch(() => {})
+  }, [refreshOrders])
 
   const notify = useCallback((message: string) => {
     const id = Date.now()
@@ -171,6 +174,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       clearCart,
       stockIssues,
       orders,
+      refreshOrders,
       placeOrder,
       removeOrder,
       clearOrders,
@@ -182,7 +186,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       toast,
       notify,
     }),
-    [cart, stockIssues, orders, cartOpen, productId, productColor, openProduct, toast, addLine, setQuantity, setNote, removeLine, clearCart, placeOrder, removeOrder, clearOrders, notify],
+    [cart, stockIssues, orders, refreshOrders, cartOpen, productId, productColor, openProduct, toast, addLine, setQuantity, setNote, removeLine, clearCart, placeOrder, removeOrder, clearOrders, notify],
   )
 
   return <StoreContext.Provider value={value}>{children}</StoreContext.Provider>

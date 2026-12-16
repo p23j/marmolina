@@ -19,7 +19,7 @@ export interface OrderRepository {
 const ORDERS_KEY = 'marmolina.orders.v1'
 const SEQ_KEY = 'marmolina.orderSeq.v1'
 
-function readOrders(): Order[] {
+export function readOrders(): Order[] {
   try {
     const raw = localStorage.getItem(ORDERS_KEY)
     return raw ? (JSON.parse(raw) as Order[]) : []
@@ -28,7 +28,7 @@ function readOrders(): Order[] {
   }
 }
 
-function writeOrders(orders: Order[]) {
+export function writeOrders(orders: Order[]) {
   localStorage.setItem(ORDERS_KEY, JSON.stringify(orders))
 }
 
@@ -48,7 +48,7 @@ function nextOrderId(date: Date) {
 }
 
 /** Envía el pedido a un webhook si está configurado. Nunca bloquea el pedido. */
-async function notifyWebhook(order: Order) {
+export async function notifyWebhook(order: Order) {
   if (!storeConfig.orderWebhookUrl) return
   try {
     await fetch(storeConfig.orderWebhookUrl, {
@@ -89,7 +89,7 @@ export const localOrderRepository: OrderRepository = {
   },
 }
 
-export const orderRepository: OrderRepository = localOrderRepository
+// El repositorio en uso (Supabase o navegador) está en ./cloud.ts.
 
 /** Texto listo para WhatsApp con el resumen del pedido. */
 export function whatsappLink(order: Order) {
