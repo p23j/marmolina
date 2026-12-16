@@ -35,4 +35,8 @@ export interface Order {
   units: number
   total: number
   status: OrderStatus
+  /** Ya está en la nube (Supabase). Solo en la copia del navegador del cliente. */
+  synced?: boolean
+  /** Llegó desde el navegador de un cliente (pedido hecho antes de la nube). */
+  recovered?: boolean
 }

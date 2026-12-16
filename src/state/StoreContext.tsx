@@ -1,5 +1,5 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react'
-import { orderRepository } from '../lib/orders/cloud'
+import { orderRepository, syncLocalOrders } from '../lib/orders/cloud'
 import type { CartLine, Customer, Order } from '../lib/orders/types'
 import { stockOf } from '../lib/catalog/stock'
 import { useCatalog } from './CatalogContext'
@@ -86,6 +86,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   const refreshOrders = useCallback(() => orderRepository.list().then(setOrders), [])
   useEffect(() => {
     refreshOrders().catch(() => {})
+    void syncLocalOrders()
   }, [refreshOrders])
 
   const notify = useCallback((message: string) => {

@@ -107,7 +107,7 @@ export function OrdersPage() {
               <tbody className="divide-y divide-filete border-b border-filete">
                 {list.map((o) => (
                   <tr key={o.id} className="group cursor-pointer transition-colors hover:bg-(--mist)/60" onClick={() => setOpenId(o.id)}>
-                    <td className="px-5 py-6 font-serif text-lg whitespace-nowrap italic lining-nums transition-colors group-hover:text-ambar">{o.id}</td>
+                    <td className="px-5 py-6 font-serif text-lg whitespace-nowrap italic lining-nums transition-colors group-hover:text-ambar">{o.id}{o.recovered && <span className="ml-2 font-sans text-[0.6rem] font-semibold tracking-[0.14em] text-ambar not-italic uppercase">Recuperado</span>}</td>
                     <td className="px-5 py-4 whitespace-nowrap text-arena tabular-nums">{formatShortDate(o.createdAt)}<span className="block text-xs text-lino">{formatTime(o.createdAt)}</span></td>
                     <td className="px-5 py-4 text-hueso">{o.customer.name}<span className="block text-xs text-lino">{o.customer.phone}</span></td>
                     <td className="px-5 py-4 text-arena">{o.customer.city}</td>
