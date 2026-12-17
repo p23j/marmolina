@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import { useDialogFocus, usePresence, useScrollLock } from '../hooks/ui'
-import { exportOrdersXlsx, exportOrderXlsx } from '../lib/excel/exportOrders'
+import { exportOrdersXlsx, exportOrderXlsx, preloadExcel } from '../lib/excel/exportOrders'
 import { formatDate, formatMoney, formatShortDate, formatTime } from '../lib/format'
 import type { Order } from '../lib/orders/types'
 import { useStore } from '../state/StoreContext'
@@ -14,6 +14,7 @@ export function OrdersPage() {
   // Al abrir Pedidos se traen los de todos los clientes (nube).
   useEffect(() => {
     refreshOrders().catch((e: Error) => notify(e.message))
+    void preloadExcel()
   }, [refreshOrders, notify])
   const [query, setQuery] = useState('')
   const [openId, setOpenId] = useState<string | null>(null)

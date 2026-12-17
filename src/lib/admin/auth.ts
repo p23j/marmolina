@@ -19,7 +19,8 @@ const LOCK_MS = 60_000
 export const adminPin = () => (import.meta.env.VITE_ADMIN_PIN || FALLBACK_PIN).trim()
 export const usingFallbackPin = () => !import.meta.env.VITE_ADMIN_PIN
 
-export const isUnlocked = () => sessionStorage.getItem(SESSION_KEY) === '1'
+// Sin el PIN guardado (sesiones abiertas antes de la nube) se vuelve a pedir, para que el servidor autorice.
+export const isUnlocked = () => sessionStorage.getItem(SESSION_KEY) === '1' && !!sessionStorage.getItem(PIN_KEY)
 
 export function lock() {
   sessionStorage.removeItem(SESSION_KEY)

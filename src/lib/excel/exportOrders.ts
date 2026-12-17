@@ -89,19 +89,45 @@ function itemsSummary(order: Order) {
     .join('\n')
 }
 
-async function download(wb: Workbook, filename: string) {
+/** Archivo generado: si el navegador no lo descargó solo, la interfaz ofrece un enlace para tocar. */
+export interface ExcelFile {
+  url: string
+  filename: string
+}
+
+/** Precarga la librería de Excel para que el clic no espere la descarga del código. */
+export const preloadExcel = () => import('exceljs').catch(() => {})
+
+const isAppleMobile = () => /iP(hone|ad|od)/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1)
+
+async function download(wb: Workbook, filename: string): Promise<ExcelFile> {
   const buffer = await wb.xlsx.writeBuffer()
-  const blob = new Blob([buffer], {
-    type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
-  })
+  const type = 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'
+  const blob = new Blob([buffer], { type })
   const url = URL.createObjectURL(blob)
-  const a = document.createElement('a')
-  a.href = url
-  a.download = filename
-  document.body.appendChild(a)
-  a.click()
-  a.remove()
-  setTimeout(() => URL.revokeObjectURL(url), 2000)
+  // iPhone/iPad: Safari bloquea la descarga automática tras generar el archivo; se usa "Compartir → Guardar en Archivos".
+  const file = new File([blob], filename, { type })
+  let shared = false
+  if (isAppleMobile() && navigator.canShare?.({ files: [file] })) {
+    try {
+      await navigator.share({ files: [file] })
+      shared = true
+    } catch (err) {
+      if ((err as DOMException)?.name === 'AbortError') shared = true // la persona cerró el menú
+    }
+  }
+  if (!shared) {
+    const a = document.createElement('a')
+    a.href = url
+    a.download = filename
+    a.rel = 'noopener'
+    document.body.appendChild(a)
+    a.click()
+    a.remove()
+  }
+  // Se conserva un rato para el enlace de respaldo.
+  setTimeout(() => URL.revokeObjectURL(url), 120_000)
+  return { url, filename }
 }
 
 /* ───────────────────────── Pedido individual ───────────────────────── */
@@ -209,7 +235,7 @@ export async function buildOrderWorkbook(order: Order) {
 
 export async function exportOrderXlsx(order: Order) {
   const wb = await buildOrderWorkbook(order)
-  await download(wb, `${storeConfig.brand}-Pedido-${order.id}.xlsx`)
+  return download(wb, `${storeConfig.brand}-Pedido-${order.id}.xlsx`)
 }
 
 /* ───────────────────────── Consolidado ───────────────────────── */
@@ -436,5 +462,5 @@ export async function buildOrdersWorkbook(orders: Order[]) {
 export async function exportOrdersXlsx(orders: Order[]) {
   const wb = await buildOrdersWorkbook(orders)
   const stamp = new Date().toISOString().slice(0, 10)
-  await download(wb, `${storeConfig.brand}-Pedidos-${stamp}.xlsx`)
+  return download(wb, `${storeConfig.brand}-Pedidos-${stamp}.xlsx`)
 }

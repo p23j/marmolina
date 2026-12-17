@@ -11,18 +11,24 @@ export function ExcelButton({
   className = '',
   disabled,
 }: {
-  run: () => Promise<void>
+  run: () => Promise<void | { url: string; filename: string }>
   label?: string
   variant?: 'line' | 'solid'
   className?: string
   disabled?: boolean
 }) {
   const [state, setState] = useState<'idle' | 'working' | 'done' | 'error'>('idle')
+  const [file, setFile] = useState<{ url: string; filename: string } | null>(null)
   const click = async () => {
     if (state === 'working') return
     setState('working')
     try {
-      await Promise.all([run(), new Promise((r) => setTimeout(r, 700))])
+      const [res] = await Promise.all([run(), new Promise((r) => setTimeout(r, 300))])
+      // Enlace de respaldo por si el navegador no descargó el archivo solo.
+      if (res) {
+        setFile(res)
+        window.setTimeout(() => setFile((f) => (f === res ? null : f)), 110_000)
+      }
       setState('done')
       window.setTimeout(() => setState('idle'), 2600)
     } catch (err) {
@@ -32,13 +38,20 @@ export function ExcelButton({
     }
   }
   return (
+    <span className={`inline-flex flex-col items-start gap-2 ${className.includes('w-full') ? 'w-full' : ''}`}>
     <button onClick={click} disabled={disabled} aria-live="polite" className={`cta ${variant === 'solid' ? 'cta-solid' : ''} ${className}`}>
       {state === 'working' && (
         <span className="absolute inset-x-0 bottom-0 h-0.5 origin-left bg-ambar" style={{ animation: 'progress 0.7s var(--ease-expo) both' }} aria-hidden />
       )}
       <span className="font-serif text-base tracking-normal normal-case italic">xlsx</span>
-      <span>{state === 'working' ? 'Generando…' : state === 'done' ? 'Descargado ✓' : state === 'error' ? 'No se pudo generar' : label}</span>
+      <span>{state === 'working' ? 'Generando…' : state === 'done' ? 'Listo ✓' : state === 'error' ? 'No se pudo generar' : label}</span>
     </button>
+    {file && (
+      <a href={file.url} download={file.filename} className="text-sm text-ambar underline underline-offset-4">
+        ¿No se descargó? Toca aquí para guardar el Excel
+      </a>
+    )}
+    </span>
   )
 }
 
